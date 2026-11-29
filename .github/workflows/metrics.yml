@@ -30,7 +30,7 @@ jobs:
         plugin_achievements: 'yes'
         plugin_achievements_threshold: B
         plugin_followup: 'yes'
-        plugin_followup_sections: repositories, user
+        plugin_followup_sections: user
         plugin_habits: 'no'
         plugin_habits_charts_type: classic
         plugin_habits_days: 14
@@ -54,6 +54,7 @@ jobs:
         plugin_lines: 'yes'
         plugin_lines_delay: 30
         plugin_lines_sections: base
+        plugin_lines_skipped: infra-nixCfg, tidalcycles-nix
         plugin_notable: 'yes'
         plugin_notable_from: all
         plugin_notable_types: commit, pull_request
@@ -66,6 +67,7 @@ jobs:
         plugin_topics_mode: icons
         plugin_topics_sort: activity
         plugin_traffic: 'yes'
+        repositories_affiliations: owner
         template: classic
         token: ${{ secrets.PROFILE_README_TOKEN }}
         user: DivitMittal
