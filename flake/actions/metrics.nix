@@ -89,8 +89,8 @@ _: {
             plugin_notable_types = "commit, pull_request";
 
             ## Stargazers
-            plugin_stargazers = "yes";
-            plugin_stargazers_charts = "yes";
+            plugin_stargazers = "no";
+            plugin_stargazers_charts = "no";
             plugin_stargazers_charts_type = "classic";
             plugin_stargazers_days = 14;
 
