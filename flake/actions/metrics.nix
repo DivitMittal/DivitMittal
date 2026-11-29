@@ -95,7 +95,7 @@ _: {
             plugin_stargazers_days = 14;
 
             ## Starred topics
-            plugin_topics = "yes";
+            plugin_topics = "no";
             plugin_topics_limit = 8;
             plugin_topics_mode = "icons";
             plugin_topics_sort = "activity";
