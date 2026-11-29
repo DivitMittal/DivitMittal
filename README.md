@@ -25,5 +25,21 @@
         <a href="https://github.com/DivitMittal/CARLA-Autonomous-Driving"><img src="/assets/pins/pin-CARLA-Autonomous-Driving.svg" alt="CARLA-Autonomous-Driving" /></a>
       </td>
     </tr>
+    <tr>
+      <td align="center" width="50%" style="padding: 0;">
+        <a href="https://github.com/DivitMittal/firefox-nixCfg"><img src="/assets/pins/pin-firefox-nixCfg.svg" alt="firefox-nixCfg" /></a>
+      </td>
+      <td align="center" width="50%" style="padding: 0;">
+        <a href="https://github.com/DivitMittal/forge-tofu"><img src="/assets/pins/pin-forge-tofu.svg" alt="forge-tofu" /></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" width="50%" style="padding: 0;">
+        <a href="https://github.com/DivitMittal/awesome"><img src="/assets/pins/pin-awesome.svg" alt="awesome" /></a>
+      </td>
+      <td align="center" width="50%" style="padding: 0;">
+        <a href="https://github.com/DivitMittal/Driver-Drowsiness-Detection"><img src="/assets/pins/pin-Driver-Drowsiness-Detection.svg" alt="Driver-Drowsiness-Detection" /></a>
+      </td>
+    </tr>
   </tbody>
 </table>
