@@ -80,6 +80,8 @@ _: {
             plugin_lines = "yes";
             plugin_lines_delay = 30;
             plugin_lines_sections = "base";
+            # These repos have contributor stats with null authors, which crash the plugin.
+            plugin_lines_skipped = "infra-nixCfg, tidalcycles-nix";
 
             ## Notable contributions
             plugin_notable = "yes";
