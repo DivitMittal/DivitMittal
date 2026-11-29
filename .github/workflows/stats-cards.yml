@@ -49,6 +49,34 @@ jobs:
         options: username=${{ github.repository_owner }}&repo=CARLA-Autonomous-Driving&title_color=58A6FF&text_color=8B949E&icon_color=79C0FF&bg_color=0D1117&border_color=30363D&border_radius=4&hide_border=false&show_owner=false&show_icons=true&description_lines_count=4
         path: assets/pins/pin-CARLA-Autonomous-Driving.svg
         token: ${{ secrets.PROFILE_README_TOKEN }}
+    - name: 'Generate pin: firefox-nixCfg'
+      uses: stats-organization/github-readme-stats-action@v2
+      with:
+        card: pin
+        options: username=${{ github.repository_owner }}&repo=firefox-nixCfg&title_color=58A6FF&text_color=8B949E&icon_color=79C0FF&bg_color=0D1117&border_color=30363D&border_radius=4&hide_border=false&show_owner=false&show_icons=true&description_lines_count=4
+        path: assets/pins/pin-firefox-nixCfg.svg
+        token: ${{ secrets.PROFILE_README_TOKEN }}
+    - name: 'Generate pin: forge-tofu'
+      uses: stats-organization/github-readme-stats-action@v2
+      with:
+        card: pin
+        options: username=${{ github.repository_owner }}&repo=forge-tofu&title_color=58A6FF&text_color=8B949E&icon_color=79C0FF&bg_color=0D1117&border_color=30363D&border_radius=4&hide_border=false&show_owner=false&show_icons=true&description_lines_count=4
+        path: assets/pins/pin-forge-tofu.svg
+        token: ${{ secrets.PROFILE_README_TOKEN }}
+    - name: 'Generate pin: awesome'
+      uses: stats-organization/github-readme-stats-action@v2
+      with:
+        card: pin
+        options: username=${{ github.repository_owner }}&repo=awesome&title_color=58A6FF&text_color=8B949E&icon_color=79C0FF&bg_color=0D1117&border_color=30363D&border_radius=4&hide_border=false&show_owner=false&show_icons=true&description_lines_count=4
+        path: assets/pins/pin-awesome.svg
+        token: ${{ secrets.PROFILE_README_TOKEN }}
+    - name: 'Generate pin: Driver-Drowsiness-Detection'
+      uses: stats-organization/github-readme-stats-action@v2
+      with:
+        card: pin
+        options: username=${{ github.repository_owner }}&repo=Driver-Drowsiness-Detection&title_color=58A6FF&text_color=8B949E&icon_color=79C0FF&bg_color=0D1117&border_color=30363D&border_radius=4&hide_border=false&show_owner=false&show_icons=true&description_lines_count=4
+        path: assets/pins/pin-Driver-Drowsiness-Detection.svg
+        token: ${{ secrets.PROFILE_README_TOKEN }}
     - name: Commit stats cards
       uses: stefanzweifel/git-auto-commit-action@v5
       with:
