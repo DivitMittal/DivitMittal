@@ -27,6 +27,8 @@ _: {
             base = "header, activity, community, repositories, metadata";
             base_hireable = "yes";
             base_indepth = "no";
+            # Traffic needs admin/push access, so only query owned repositories.
+            repositories_affiliations = "owner";
 
             # Keep the generated card focused on metrics rather than attribution.
             extras_css = ''
@@ -55,7 +57,7 @@ _: {
 
             ## Follow-up
             plugin_followup = "yes";
-            plugin_followup_sections = "repositories, user";
+            plugin_followup_sections = "user";
 
             ## Isocalendar
             plugin_isocalendar = "no";
