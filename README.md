@@ -1,6 +1,6 @@
 | Metrics                                                            | Stats                                                                                                                                                                                                                            |
 | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <picture><img src="/assets/github-metrics.svg" alt="Metrics" /></picture> | <img src="/assets/top-langs.svg" alt="Top Languages"/><br/><img src="https://github-readme-streak-stats-eight.vercel.app/?user=DivitMittal&theme=transparent&hide_border=true&short_numbers=true&card_width=200" alt="GitHub Streak" /><br/>[![committers.top badge](https://user-badge.committers.top/india/DivitMittal.svg?style=flat-square)](https://user-badge.committers.top/india/DivitMittal) |
+| <picture><img src="/assets/github-metrics.svg" alt="Metrics" /></picture> | <img src="/assets/top-langs.svg" alt="Top Languages"/><br/><img src="https://github-readme-streak-stats-eight.vercel.app/?user=DivitMittal&theme=transparent&hide_border=true&short_numbers=true&card_width=200" alt="GitHub Streak" /><br/>![Profile views](https://komarev.com/ghpvc/?username=DivitMittal&label=Profile%20views&color=blue&style=flat)<br/>[![committers.top badge](https://user-badge.committers.top/india/DivitMittal.svg?style=flat-square)](https://user-badge.committers.top/india/DivitMittal) |
 
 <table>
   <tbody>
@@ -11,7 +11,7 @@
     </tr>
     <tr>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/OS-nixCfg"><img src="/assets/pins/pin-OS-nixCfg.svg" alt="OS-nixCfg" /></a>
+        <a href="https://github.com/DivitMittal/infra-nixCfg"><img src="/assets/pins/pin-infra-nixCfg.svg" alt="infra-nixCfg" /></a>
       </td>
       <td align="center" width="50%" style="padding: 0;">
         <a href="https://github.com/DivitMittal/ai-nixCfg"><img src="/assets/pins/pin-ai-nixCfg.svg" alt="ai-nixCfg" /></a>
