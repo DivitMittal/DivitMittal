@@ -153,16 +153,16 @@
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms">
-      <circle cx="5" cy="6" r="5" fill="#2f4aab" />
+      <circle cx="5" cy="6" r="5" fill="#3572A5" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        KiCad Layout 
+        Python 
       </text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1050ms">
-      <circle cx="5" cy="6" r="5" fill="#3572A5" />
+      <circle cx="5" cy="6" r="5" fill="#2f4aab" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        Python 
+        KiCad Layout 
       </text>
     </g>
   </g><g transform="translate(0, 125)">
