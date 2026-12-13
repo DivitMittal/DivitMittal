@@ -11,13 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repo
-      uses: actions/checkout@v4
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
     - name: Install Nix
-      uses: nixbuild/nix-quick-install-action@master
+      uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9
     - name: Optimize SVGs
       run: nix run nixpkgs#svgo -- --folder assets --recursive --multipass --quiet
     - name: Commit optimized images
-      uses: stefanzweifel/git-auto-commit-action@v5
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
       with:
         commit_message: Optimize images - [Skip GitHub Action]
         commit_user_email: github-actions@users.noreply.github.com

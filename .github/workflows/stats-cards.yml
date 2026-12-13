@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repo
-      uses: actions/checkout@v4
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
     - name: Generate top languages card
       uses: stats-organization/github-readme-stats-action@v2
       with:
@@ -78,7 +78,7 @@ jobs:
         path: assets/pins/pin-Driver-Drowsiness-Detection.svg
         token: ${{ secrets.PROFILE_README_TOKEN }}
     - name: Commit stats cards
-      uses: stefanzweifel/git-auto-commit-action@v5
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
       with:
         commit_message: Update stats cards - [Skip GitHub Action]
         commit_user_email: github-actions@users.noreply.github.com
