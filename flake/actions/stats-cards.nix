@@ -1,4 +1,4 @@
-_: {
+{ghaPins, ...}: {
   flake.actions-nix.workflows.".github/workflows/stats-cards.yml" = {
     name = "Stats Cards";
     on = {
@@ -14,7 +14,7 @@ _: {
       steps = [
         {
           name = "Checkout repo";
-          uses = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
+          uses = ghaPins.checkout;
         }
         {
           name = "Generate top languages card";
@@ -116,7 +116,7 @@ _: {
         }
         {
           name = "Commit stats cards";
-          uses = "stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6"; # v7.3.1
+          uses = ghaPins.gitAutoCommit;
           "with" = {
             commit_message = "Update stats cards - [Skip GitHub Action]";
             file_pattern = "assets/*.svg assets/pins/*.svg";
