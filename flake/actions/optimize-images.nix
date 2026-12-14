@@ -1,4 +1,4 @@
-_: {
+{ghaPins, ...}: {
   # Imgbot only opens pull requests and has no commit-to-default-branch mode.
   # Optimize generated SVGs in place and commit them with the same
   # auto-commit action the other asset workflows use.
@@ -14,11 +14,11 @@ _: {
       steps = [
         {
           name = "Checkout repo";
-          uses = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
+          uses = ghaPins.checkout;
         }
         {
           name = "Install Nix";
-          uses = "nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9"; # v36
+          uses = ghaPins.nixQuickInstall;
         }
         {
           name = "Optimize SVGs";
@@ -26,7 +26,7 @@ _: {
         }
         {
           name = "Commit optimized images";
-          uses = "stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6"; # v7.3.1
+          uses = ghaPins.gitAutoCommit;
           "with" = {
             commit_message = "Optimize images - [Skip GitHub Action]";
             file_pattern = "assets/**/*.svg";
