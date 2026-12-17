@@ -13,41 +13,6 @@
     "awesome"
     "Driver-Drowsiness-Detection"
   ];
-
-  # github-stats-extended hard-caps pin descriptions at 3 lines, so
-  # description_lines_count=4 is silently clamped to 3. Static <tspan> wrapping
-  # uses Segoe UI metrics, which clips horizontally on macOS/Linux fallback
-  # fonts. Browser wrapping at the native 400px width keeps the 13px font at
-  # 1:1 scale in GitHub's two-column table (wider cards get downscaled and
-  # become hard to read); a follow-up step expands card height for a 4th line.
-  pinOptions = repo:
-    lib.concatStringsSep "&" [
-      "username=\${{ github.repository_owner }}"
-      "repo=${repo}"
-      "title_color=58A6FF"
-      "text_color=8B949E"
-      "icon_color=79C0FF"
-      "bg_color=0D1117"
-      "border_color=30363D"
-      "border_radius=4"
-      "hide_border=false"
-      "show_owner=false"
-      "show_icons=true"
-      "card_width=400"
-      "browser_rendering=true"
-      "description_lines_count=3"
-    ];
-
-  pinStep = repo: {
-    name = "Generate pin: ${repo}";
-    uses = "stats-organization/github-readme-stats-action@v2";
-    "with" = {
-      card = "pin";
-      options = pinOptions repo;
-      path = "assets/pins/pin-${repo}.svg";
-      token = "\${{ secrets.PROFILE_README_TOKEN }}";
-    };
-  };
 in {
   flake.actions-nix.workflows.".github/workflows/stats-cards.yml" = {
     name = "Stats Cards";
@@ -84,13 +49,15 @@ in {
             };
           }
         ]
-        # Pinned-repo cards. Each step renders a single repo's stats card
-        # (forks omitted — these showcase original work only).
-        ++ map pinStep pinnedRepos
         ++ [
           {
-            name = "Expand pin descriptions to four lines";
-            run = "node scripts/expand-pin-descriptions.mjs";
+            # Pinned-repo cards mirror GitHub's native pinned cards (16px
+            # padding, 14px/600 title, 12px/18px text, Mona Sans) at a 292px
+            # intrinsic width so the README table shows them at 1:1 scale
+            # with full, browser-wrapped descriptions.
+            name = "Generate pinned repo cards";
+            run = "node scripts/render-pins.mjs \${{ github.repository_owner }} ${lib.concatStringsSep " " pinnedRepos}";
+            env.GITHUB_TOKEN = "\${{ secrets.PROFILE_README_TOKEN }}";
           }
           {
             name = "Commit stats cards";
