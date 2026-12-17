@@ -36,6 +36,9 @@ _: {
               footer { display: none !important; }
               /* The classic template uses the same heart icon for Sponsors and Sponsoring. */
               .field:has(> svg > path[d^="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3"]) { display: none !important; }
+              /* Hide Releases and Packages rows (0 Releases, 0 Packages). */
+              .field:has(> svg > path[d^="M2.5 7.775V2.75a.25.25 0 01.25-.25h5.025"]),
+              .field:has(> svg > path[d^="M8.878.392a1.75 1.75 0 00-1.756 0l-5.25 3.045"]) { display: none !important; }
             '';
 
             config_octicon = "yes";
