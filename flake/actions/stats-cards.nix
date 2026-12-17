@@ -43,7 +43,7 @@ in {
             uses = "stats-organization/github-readme-stats-action@v2";
             "with" = {
               card = "top-langs";
-              options = "username=\${{ github.repository_owner }}&langs_count=14&theme=transparent&hide_progress=true&show_icons=true&hide_border=true";
+              options = "username=\${{ github.repository_owner }}&langs_count=14&theme=transparent&hide_progress=true&show_icons=true&hide_border=true&card_width=290";
               path = "assets/top-langs.svg";
               token = "\${{ secrets.PROFILE_README_TOKEN }}";
             };
