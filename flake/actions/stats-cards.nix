@@ -17,8 +17,9 @@
   # github-stats-extended hard-caps pin descriptions at 3 lines, so
   # description_lines_count=4 is silently clamped to 3. Static <tspan> wrapping
   # uses Segoe UI metrics, which clips horizontally on macOS/Linux fallback
-  # fonts. Native browser wrapping at 480px with an explicit 3-line budget
-  # keeps every description intact and uniform across platforms.
+  # fonts. Browser wrapping at the native 400px width keeps the 13px font at
+  # 1:1 scale in GitHub's two-column table (wider cards get downscaled and
+  # become hard to read); a follow-up step expands card height for a 4th line.
   pinOptions = repo:
     lib.concatStringsSep "&" [
       "username=\${{ github.repository_owner }}"
@@ -32,7 +33,7 @@
       "hide_border=false"
       "show_owner=false"
       "show_icons=true"
-      "card_width=480"
+      "card_width=400"
       "browser_rendering=true"
       "description_lines_count=3"
     ];
@@ -87,6 +88,10 @@ in {
         # (forks omitted — these showcase original work only).
         ++ map pinStep pinnedRepos
         ++ [
+          {
+            name = "Expand pin descriptions to four lines";
+            run = "node scripts/expand-pin-descriptions.mjs";
+          }
           {
             name = "Commit stats cards";
             uses = ghaPins.gitAutoCommit;
