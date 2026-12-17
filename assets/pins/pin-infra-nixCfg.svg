@@ -1,8 +1,8 @@
 
       <svg
-        width="480"
-        height="150"
-        viewBox="0 0 480 150"
+        width="400"
+        height="170"
+        viewBox="0 0 400 170"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -94,7 +94,7 @@
           rx="4"
           height="99%"
           stroke="#30363D"
-          width="479"
+          width="399"
           fill="#0D1117"
           stroke-opacity="1"
         />
@@ -135,12 +135,12 @@
     
 
     
-    <foreignObject x="25" y="-3" width="430" height="58">
-      <div xmlns="http://www.w3.org/1999/xhtml" class="description" style="--lines: 3;" data-testid="description-text">nix (via nix-darwin, nixos, nix-on-droid, home-manager, etc.) declarative configurations to attain my deterministically reproducible layer</div>
+    <foreignObject x="25" y="-3" width="350" height="74">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="description" style="--lines: 4;" data-testid="description-text">nix (via nix-darwin, nixos, nix-on-droid, home-manager, etc.) declarative configurations to attain my deterministically reproducible layer</div>
     </foreignObject>
   
 
-    <g transform="translate(30, 75)">
+    <g transform="translate(30, 95)">
       <g transform="translate(0, 0)">
     <g data-testid="primary-lang">
       <circle data-testid="lang-color" cx="0" cy="-5" r="6" fill="#7e7eff" />
