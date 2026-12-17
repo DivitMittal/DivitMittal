@@ -1,8 +1,8 @@
 
       <svg
-        width="400"
+        width="480"
         height="150"
-        viewBox="0 0 400 150"
+        viewBox="0 0 480 150"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -24,6 +24,19 @@
     .description {
       font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif;fill: #8B949E;
       
+      color: #8B949E;
+      margin: 0;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: var(--lines);
+      line-clamp: var(--lines);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-bottom: 0.15em;
+  
     }
     .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8B949E }
     .badge { font: 600 11px 'Segoe UI', Ubuntu, Sans-Serif; }
@@ -81,7 +94,7 @@
           rx="4"
           height="99%"
           stroke="#30363D"
-          width="399"
+          width="479"
           fill="#0D1117"
           stroke-opacity="1"
         />
@@ -121,9 +134,11 @@
           
     
 
-    <text class="description" x="25" y="-5"> 
-      <tspan dy="1.2em" x="25">Personal Awesome list</tspan>
-    </text>
+    
+    <foreignObject x="25" y="-3" width="430" height="58">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="description" style="--lines: 3;" data-testid="description-text">Personal Awesome list</div>
+    </foreignObject>
+  
 
     <g transform="translate(30, 75)">
       <g transform="translate(0, 0)">
