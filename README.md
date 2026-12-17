@@ -1,6 +1,20 @@
-| Metrics                                                            | Stats                                                                                                                                                                                                                            |
-| :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <picture><img src="/assets/github-metrics.svg" alt="Metrics" /></picture> | <div align="center"><a href="https://yhype.me/github/@DivitMittal"><img src="https://komarev.com/ghpvc/?username=DivitMittal&label=Profile%20views&color=blue&style=flat" alt="Profile views" /></a></div><br/><img src="/assets/top-langs.svg" alt="Top Languages"/><br/><img src="https://github-readme-streak-stats-eight.vercel.app/?user=DivitMittal&theme=transparent&hide_border=true&short_numbers=true&card_width=200" alt="GitHub Streak" /><br/>[![committers.top badge](https://user-badge.committers.top/india/DivitMittal.svg?style=flat-square)](https://user-badge.committers.top/india/DivitMittal) |
+<table>
+  <tbody>
+    <tr>
+      <td colspan="2" align="center">
+        <a href="https://yhype.me/github/@DivitMittal"><img src="https://komarev.com/ghpvc/?username=DivitMittal&label=Profile%20views&color=blue&style=flat" alt="Profile views" /></a>
+        <a href="https://user-badge.committers.top/india/DivitMittal"><img src="https://user-badge.committers.top/india/DivitMittal.svg?style=flat-square" alt="committers.top badge" /></a>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><img src="/assets/github-metrics.svg" alt="Metrics" /></td>
+    </tr>
+    <tr>
+      <td width="50%" align="center"><img src="/assets/top-langs.svg" alt="Top Languages" /></td>
+      <td width="50%" align="center"><img src="https://github-readme-streak-stats-eight.vercel.app/?user=DivitMittal&theme=transparent&hide_border=true&short_numbers=true&card_width=290" alt="GitHub Streak" /></td>
+    </tr>
+  </tbody>
+</table>
 
 <table>
   <tbody>
