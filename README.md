@@ -1,3 +1,22 @@
+<p>I build reproducible systems, from Nix-powered infrastructure to small developer tools.</p>
+<p><samp>infrastructure engineer</samp></p>
+
+<p>
+  <a href="https://github.com/DivitMittal">@DivitMittal</a>
+  · <a href="https://bsky.app/profile/divitm.bsky.social">@divitm.bsky.social</a>
+  · <a href="https://x.com/Divit_Mittal">@Divit_Mittal</a>
+  · <a href="https://mastodon.social/@divit">@divit</a>
+  · <a href="mailto:divit@qezta.com">divit@qezta.com</a>
+</p>
+
+<h3><samp>00 work</samp></h3>
+
+<ol>
+  <li><a href="https://github.com/DivitMittal/firefox-nixCfg"><strong>firefox-nixCfg</strong></a> declarative Firefox via Nix home-manager. 36 stars</li>
+  <li><a href="https://github.com/DivitMittal/infra-nixCfg"><strong>infra-nixCfg</strong></a> one Nix flake for the whole fleet. 35 stars</li>
+  <li><a href="https://github.com/DivitMittal/PKMS"><strong>PKMS</strong></a> Zettelkasten notes in Obsidian-style markdown. 24 stars</li>
+</ol>
+
 <table>
   <tbody>
     <tr>
