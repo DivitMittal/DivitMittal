@@ -57,3 +57,25 @@
     </tr>
   </tbody>
 </table>
+
+<table>
+  <tbody>
+    <tr>
+      <td colspan="2" align="center">
+        <h3><samp>Contact</samp></h3>
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="50%"><strong>Email</strong></td>
+      <td align="left"><a href="mailto:divit@qezta.com">divit@qezta.com</a></td>
+    </tr>
+    <tr>
+      <td align="right"><strong>Matrix</strong></td>
+      <td align="left"><a href="https://matrix.to/#/@divit:matrix.org">@divit:matrix.org</a></td>
+    </tr>
+    <tr>
+      <td align="right"><strong>Discord</strong></td>
+      <td align="left"><a href="https://discord.com/users/153527214858698753">divitm</a></td>
+    </tr>
+  </tbody>
+</table>
