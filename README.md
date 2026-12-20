@@ -81,5 +81,17 @@
       <td align="right"><strong>IRC</strong></td>
       <td align="left"><a href="ircs://irc.libera.chat:6697/dircm,isnick">dircm</a> on Libera</td>
     </tr>
+    <tr>
+      <td align="right"><strong>Signal</strong></td>
+      <td align="left"><a href=""></a></td>
+    </tr>
+    <tr>
+      <td align="right"><strong>XMPP</strong></td>
+      <td align="left"><a href=""></a></td>
+    </tr>
+    <tr>
+      <td align="right"><strong>SimpleX</strong></td>
+      <td align="left"><a href=""></a></td>
+    </tr>
   </tbody>
 </table>
