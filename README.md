@@ -77,5 +77,9 @@
       <td align="right"><strong>Discord</strong></td>
       <td align="left"><a href="https://discord.com/users/153527214858698753">divitm</a></td>
     </tr>
+    <tr>
+      <td align="right"><strong>IRC</strong></td>
+      <td align="left"><a href="ircs://irc.libera.chat:6697/dircm,isnick">dircm</a> on Libera</td>
+    </tr>
   </tbody>
 </table>
