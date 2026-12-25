@@ -13,8 +13,8 @@ _: {
       name = "Generates assets/github-metrics.svg";
       environment.name = "profile-readme";
       permissions.contents = "write";
-      steps = [
-        {
+      steps = let
+        card = {
           uses = "lowlighter/metrics@latest";
           "with" = {
             token = "\${{ secrets.PROFILE_README_TOKEN }}";
@@ -105,8 +105,28 @@ _: {
 
             plugin_traffic = "yes";
           };
-        }
-      ];
+        };
+
+        # Same card at 960px, which the README shows on desktop so that it fills
+        # the column; `card` stays for phones and narrow windows.
+        wideCard =
+          card
+          // {
+            "with" =
+              card."with"
+              // {
+                filename = "assets/github-metrics-wide.svg";
+                config_display = "large";
+                # Put notable contributions beside the issues and PRs status.
+                extras_css =
+                  card."with".extras_css
+                  + ''
+                    .column.largeable { vertical-align: top; }
+                    .column.largeable + section { display: inline-block; width: 474px; }
+                  '';
+              };
+          };
+      in [card wideCard];
     };
   };
 }

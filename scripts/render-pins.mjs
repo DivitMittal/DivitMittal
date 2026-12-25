@@ -3,22 +3,25 @@
 // repository cards: 16px padding, 6px radius, 14px/600 title, 12px/18px
 // description and meta text, GitHub's font stack and dark-theme colours.
 //
-// The SVG's intrinsic width matches the README table cell content width
-// (~292px) so GitHub never downscales it and text renders at true size.
+// Each repo gets two cards, picked by <picture> in the README: pin-X.svg for
+// phones and narrow windows, and pin-X-wide.svg, whose intrinsic width matches
+// half of the desktop README column, so text renders at true size in both.
 // Descriptions wrap natively in the browser via <foreignObject>; the height
 // is estimated server-side and equalised per README row like GitHub's grid.
 //
 // Usage: GITHUB_TOKEN=... node scripts/render-pins.mjs owner repo1 repo2 ...
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const WIDTH = 292;
+const VARIANTS = [
+  { suffix: "", width: 292 },
+  { suffix: "-wide", width: 396 },
+];
 const PAD = 16;
 const TITLE_LH = 21;
 const DESC_LH = 18;
 const META_LH = 18;
 const GAP = 8; // mt-2 between title and description
 const META_GAP = 16; // space above the meta row
-const TEXT_W = WIDTH - 2 * PAD;
 // Conservative average glyph width for 12px Mona Sans / system UI fonts.
 const AVG_CHAR_PX = 6.4;
 
@@ -53,8 +56,8 @@ const { data, errors } = await res.json();
 if (errors) throw new Error(JSON.stringify(errors));
 const items = repos.map((_, i) => data[`r${i}`]);
 
-const countLines = (text) => {
-  const maxChars = Math.floor(TEXT_W / AVG_CHAR_PX);
+const countLines = (text, width) => {
+  const maxChars = Math.floor((width - 2 * PAD) / AVG_CHAR_PX);
   let lines = 1;
   let len = 0;
   for (const word of text.split(/\s+/).filter(Boolean)) {
@@ -69,11 +72,11 @@ const countLines = (text) => {
   return lines;
 };
 
-const heightFor = (repo) =>
+const heightFor = (repo, width) =>
   PAD +
   TITLE_LH +
   GAP +
-  countLines(repo.description || "No description provided") * DESC_LH +
+  countLines(repo.description || "No description provided", width) * DESC_LH +
   META_GAP +
   META_LH +
   PAD;
@@ -87,7 +90,7 @@ const icons = {
 const svgIcon = (d, fill) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="${fill}" style="vertical-align:text-bottom;margin-right:4px"><path d="${d}"/></svg>`;
 
-const render = (repo, height) => {
+const render = (repo, width, height) => {
   const desc = repo.description || "No description provided";
   const lang = repo.primaryLanguage;
   const meta = [
@@ -100,11 +103,11 @@ const render = (repo, height) => {
     repo.forkCount > 0 ? `<span>${svgIcon(icons.fork, "#9198a1")}${repo.forkCount}</span>` : "",
   ].join("");
   const font = `'Mona Sans VF','Mona Sans',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${height}" viewBox="0 0 ${WIDTH} ${height}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title>${esc(repo.name)}</title>
-  <rect x="0.5" y="0.5" width="${WIDTH - 1}" height="${height - 1}" rx="6" fill="#0d1117" stroke="#3d444d"/>
-  <foreignObject x="0" y="0" width="${WIDTH}" height="${height}">
-    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:${WIDTH}px;height:${height}px;padding:${PAD}px;display:flex;flex-direction:column;font-family:${font};-webkit-font-smoothing:antialiased">
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="6" fill="#0d1117" stroke="#3d444d"/>
+  <foreignObject x="0" y="0" width="${width}" height="${height}">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:${width}px;height:${height}px;padding:${PAD}px;display:flex;flex-direction:column;font-family:${font};-webkit-font-smoothing:antialiased">
       <div style="font-size:14px;line-height:${TITLE_LH}px;font-weight:600;color:#4493f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${svgIcon(icons.repo, "#9198a1")}<span style="margin-left:4px">${esc(repo.name)}</span></div>
       <p style="margin:${GAP}px 0 0;font-size:12px;line-height:${DESC_LH}px;color:#9198a1;overflow-wrap:anywhere;flex:1 1 auto">${esc(desc)}</p>
       <p style="margin:${META_GAP}px 0 0;font-size:12px;line-height:${META_LH}px;color:#9198a1;white-space:nowrap">${meta}</p>
@@ -116,10 +119,12 @@ const render = (repo, height) => {
 
 // README lays cards out two per row; equalise heights within each row.
 mkdirSync("assets/pins", { recursive: true });
-for (let i = 0; i < items.length; i += 2) {
-  const row = items.slice(i, i + 2);
-  const height = Math.max(...row.map(heightFor));
-  for (const repo of row) {
-    writeFileSync(`assets/pins/pin-${repo.name}.svg`, render(repo, height));
+for (const { suffix, width } of VARIANTS) {
+  for (let i = 0; i < items.length; i += 2) {
+    const row = items.slice(i, i + 2);
+    const height = Math.max(...row.map((repo) => heightFor(repo, width)));
+    for (const repo of row) {
+      writeFileSync(`assets/pins/pin-${repo.name}${suffix}.svg`, render(repo, width, height));
+    }
   }
 }

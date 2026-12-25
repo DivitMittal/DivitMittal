@@ -53,8 +53,9 @@ in {
           {
             # Pinned-repo cards mirror GitHub's native pinned cards (16px
             # padding, 14px/600 title, 12px/18px text, Mona Sans) at a 292px
-            # intrinsic width so the README table shows them at 1:1 scale
-            # with full, browser-wrapped descriptions.
+            # intrinsic width for phones and 396px (`-wide`) for desktop, so
+            # the README table shows them at 1:1 scale with full,
+            # browser-wrapped descriptions.
             name = "Generate pinned repo cards";
             run = "node scripts/render-pins.mjs \${{ github.repository_owner }} ${lib.concatStringsSep " " pinnedRepos}";
             env.GITHUB_TOKEN = "\${{ secrets.PROFILE_README_TOKEN }}";

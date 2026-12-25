@@ -7,7 +7,7 @@
       </td>
     </tr>
     <tr>
-      <td colspan="2" align="center"><img src="/assets/github-metrics.svg" alt="Metrics" /></td>
+      <td colspan="2" align="center"><picture><source media="(min-width: 1200px)" srcset="/assets/github-metrics-wide.svg" /><img src="/assets/github-metrics.svg" alt="Metrics" /></picture></td>
     </tr>
     <tr>
       <td width="50%" align="center"><img src="/assets/top-langs.svg" alt="Top Languages" /></td>
@@ -25,34 +25,34 @@
     </tr>
     <tr>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/infra-nixCfg"><img src="/assets/pins/pin-infra-nixCfg.svg" alt="infra-nixCfg" /></a>
+        <a href="https://github.com/DivitMittal/infra-nixCfg"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-infra-nixCfg-wide.svg" /><img src="/assets/pins/pin-infra-nixCfg.svg" alt="infra-nixCfg" /></picture></a>
       </td>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/ai-nixCfg"><img src="/assets/pins/pin-ai-nixCfg.svg" alt="ai-nixCfg" /></a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/TLTR"><img src="/assets/pins/pin-TLTR.svg" alt="TLTR" /></a>
-      </td>
-      <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/CARLA-Autonomous-Driving"><img src="/assets/pins/pin-CARLA-Autonomous-Driving.svg" alt="CARLA-Autonomous-Driving" /></a>
+        <a href="https://github.com/DivitMittal/ai-nixCfg"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-ai-nixCfg-wide.svg" /><img src="/assets/pins/pin-ai-nixCfg.svg" alt="ai-nixCfg" /></picture></a>
       </td>
     </tr>
     <tr>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/firefox-nixCfg"><img src="/assets/pins/pin-firefox-nixCfg.svg" alt="firefox-nixCfg" /></a>
+        <a href="https://github.com/DivitMittal/TLTR"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-TLTR-wide.svg" /><img src="/assets/pins/pin-TLTR.svg" alt="TLTR" /></picture></a>
       </td>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/forge-tofu"><img src="/assets/pins/pin-forge-tofu.svg" alt="forge-tofu" /></a>
+        <a href="https://github.com/DivitMittal/CARLA-Autonomous-Driving"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-CARLA-Autonomous-Driving-wide.svg" /><img src="/assets/pins/pin-CARLA-Autonomous-Driving.svg" alt="CARLA-Autonomous-Driving" /></picture></a>
       </td>
     </tr>
     <tr>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/awesome"><img src="/assets/pins/pin-awesome.svg" alt="awesome" /></a>
+        <a href="https://github.com/DivitMittal/firefox-nixCfg"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-firefox-nixCfg-wide.svg" /><img src="/assets/pins/pin-firefox-nixCfg.svg" alt="firefox-nixCfg" /></picture></a>
       </td>
       <td align="center" width="50%" style="padding: 0;">
-        <a href="https://github.com/DivitMittal/Driver-Drowsiness-Detection"><img src="/assets/pins/pin-Driver-Drowsiness-Detection.svg" alt="Driver-Drowsiness-Detection" /></a>
+        <a href="https://github.com/DivitMittal/forge-tofu"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-forge-tofu-wide.svg" /><img src="/assets/pins/pin-forge-tofu.svg" alt="forge-tofu" /></picture></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" width="50%" style="padding: 0;">
+        <a href="https://github.com/DivitMittal/awesome"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-awesome-wide.svg" /><img src="/assets/pins/pin-awesome.svg" alt="awesome" /></picture></a>
+      </td>
+      <td align="center" width="50%" style="padding: 0;">
+        <a href="https://github.com/DivitMittal/Driver-Drowsiness-Detection"><picture><source media="(min-width: 1200px)" srcset="/assets/pins/pin-Driver-Drowsiness-Detection-wide.svg" /><img src="/assets/pins/pin-Driver-Drowsiness-Detection.svg" alt="Driver-Drowsiness-Detection" /></picture></a>
       </td>
     </tr>
   </tbody>
