@@ -1,6 +1,6 @@
 _: {
   # Managed by forge-tofu: DivitMittal/profile-readme/PROFILE_README_TOKEN
-  # comes from infra-nixCfg-secrets/secrets/forge/github/profile_readme.age.
+  # comes from secrets/secrets/forge/github/profile_readme.age.
   # Metrics needs a user PAT for account queries and repository traffic;
   # use GITHUB_TOKEN separately for committing the generated image.
   flake.actions-nix.workflows.".github/workflows/metrics.yml" = {
