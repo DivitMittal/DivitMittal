@@ -1,10 +1,11 @@
-_: {
+{assetsConcurrency, ...}: {
   # Managed by forge-tofu: DivitMittal/profile-readme/PROFILE_README_TOKEN
   # comes from secrets/secrets/forge/github/profile_readme.age.
   # Metrics needs a user PAT for account queries and repository traffic;
   # use GITHUB_TOKEN separately for committing the generated image.
   flake.actions-nix.workflows.".github/workflows/metrics.yml" = {
     name = "Metrics";
+    concurrency = assetsConcurrency;
     on = {
       schedule = [{cron = "0 * * * *";}]; # hourly
       workflow_dispatch = {};

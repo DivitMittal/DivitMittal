@@ -1,9 +1,15 @@
-{ghaPins, ...}: {
+{
+  ghaPins,
+  gitAutoCommitBot,
+  assetsConcurrency,
+  ...
+}: {
   # Imgbot only opens pull requests and has no commit-to-default-branch mode.
   # Optimize generated SVGs in place and commit them with the same
   # auto-commit action the other asset workflows use.
   flake.actions-nix.workflows.".github/workflows/optimize-images.yml" = {
     name = "Optimize Images";
+    concurrency = assetsConcurrency;
     on = {
       schedule = [{cron = "45 * * * *";}]; # hourly, after metrics and stats cards
       workflow_dispatch = {};
@@ -21,18 +27,23 @@
           uses = ghaPins.nixQuickInstall;
         }
         {
+          name = "Magic Nix Cache(Use GitHub Actions Cache)";
+          uses = ghaPins.magicNixCache;
+          "with".use-flakehub = false;
+        }
+        {
           name = "Optimize SVGs";
           run = "nix run nixpkgs#svgo -- --folder assets --recursive --multipass --quiet";
         }
         {
           name = "Commit optimized images";
           uses = ghaPins.gitAutoCommit;
-          "with" = {
-            commit_message = "Optimize images - [Skip GitHub Action]";
-            file_pattern = "assets/**/*.svg";
-            commit_user_name = "github-actions";
-            commit_user_email = "github-actions@users.noreply.github.com";
-          };
+          "with" =
+            gitAutoCommitBot
+            // {
+              commit_message = "Optimize images - [Skip GitHub Action]";
+              file_pattern = "assets/**/*.svg";
+            };
         }
       ];
     };

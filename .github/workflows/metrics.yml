@@ -3,6 +3,9 @@
 # (typically under flake.actions-nix.workflows.".github/workflows/metrics.yml") and run:
 #   nix run .#render-workflows
 # Or commit to trigger the pre-commit hook if enabled.
+concurrency:
+  cancel-in-progress: false
+  group: profile-assets
 jobs:
   metrics-job:
     environment:

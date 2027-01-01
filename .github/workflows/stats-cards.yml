@@ -3,6 +3,9 @@
 # (typically under flake.actions-nix.workflows.".github/workflows/stats-cards.yml") and run:
 #   nix run .#render-workflows
 # Or commit to trigger the pre-commit hook if enabled.
+concurrency:
+  cancel-in-progress: false
+  group: profile-assets
 jobs:
   stats-cards-job:
     environment:
@@ -30,19 +33,21 @@ jobs:
     - name: Commit stats cards
       uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
       with:
+        commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
         commit_message: Update stats cards - [Skip GitHub Action]
-        commit_user_email: github-actions@users.noreply.github.com
-        commit_user_name: github-actions
+        commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
+        commit_user_name: github-actions[bot]
         file_pattern: assets/*.svg assets/pins/*.svg
     timeout-minutes: 30
 name: Stats Cards
 'on':
-  pull_request:
-    branches:
-    - master
   push:
     branches:
     - master
+    paths:
+    - scripts/**
+    - flake/actions/stats-cards.nix
+    - .github/workflows/stats-cards.yml
   schedule:
   - cron: 30 * * * *
   workflow_dispatch: {}

@@ -22,6 +22,18 @@
       contents = "write";
       id-token = "write";
     };
+    # Match GitHub's official Actions bot identity for both author and committer
+    # so git-auto-commit-action does not default commit_author to github.actor.
+    gitAutoCommitBot = {
+      commit_author = "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>";
+      commit_user_name = "github-actions[bot]";
+      commit_user_email = "41898282+github-actions[bot]@users.noreply.github.com";
+    };
+    # Serialize asset-committing workflows so scheduled runs don't race on master.
+    assetsConcurrency = {
+      group = "profile-assets";
+      cancel-in-progress = false;
+    };
     common-actions = [
       {
         name = "Checkout repo";
